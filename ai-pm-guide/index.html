@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 产品经理学习路径指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .skill-card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-card h2 .icon {
+            font-size: 1.5em;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .skill-list li:last-child {
+            border-bottom: none;
+        }
+
+        .skill-list li::before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .skill-list li strong {
+            color: #555;
+        }
+
+        .learning-path {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .learning-path h2 {
+            color: #764ba2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .path-timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .path-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: #667eea;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .timeline-item h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .resources {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .resources h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .resource-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .resource-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .resource-item h4 {
+            margin-bottom: 5px;
+        }
+
+        .resource-item p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI 产品经理学习路径指南</h1>
+            <p>从入门到精通的系统化学习方案</p>
+            <div class="stats">
+                <div class="stat">📚 6 大核心领域</div>
+                <div class="stat">🎯 30+ 必学技能</div>
+                <div class="stat">⏱️ 3-6 个月成长周期</div>
+            </div>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <h2><span class="icon">🧠</span>AI 基础知识</h2>
+                <ul class="skill-list">
+                    <li><strong>机器学习基础</strong> - 监督/无监督学习、强化学习</li>
+                    <li><strong>深度学习概念</strong> - 神经网络、CNN、RNN、Transformer</li>
+                    <li><strong>NLP 技术</strong> - 文本分类、情感分析、机器翻译</li>
+                    <li><strong>计算机视觉</strong> - 图像识别、目标检测、生成式 AI</li>
+                    <li><strong>模型训练</strong> - 数据预处理、特征工程、评估指标</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h2><span class="icon">🎯</span>产品管理技能</h2>
+                <ul class="skill-list">
+                    <li><strong>AI 产品设计</strong> - AI 场景设计、人机交互、可解释性</li>
+                    <li><strong>需求分析</strong> - 技术可行性、数据可用性评估</li>
+                    <li><strong>MVP 定义</strong> - AI 产品的最小可行模型</li>
+                    <li><strong>性能指标</strong> - 准确率、召回率、F1、响应时间</li>
+                    <li><strong>用户反馈</strong> - AI 行为解释、错误分析</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h2><span class="icon">🔍</span>技术理解能力</h2>
+                <ul class="skill-list">
+                    <li><strong>AI 能力边界</strong> - 知道 AI 能做什么、不能做什么</li>
+                    <li><strong>技术选型</strong> - 预训练模型、自训练、第三方 API</li>
+                    <li><strong>数据质量</strong> - 数据标注、数据增强、数据隐私</li>
+                    <li><strong>模型部署</strong> - 在线推理、批量处理、边缘部署</li>
+                    <li><strong>成本评估</strong> - 训练成本、推理成本、维护成本</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h2><span class="icon">📊</span>数据分析能力</h2>
+                <ul class="skill-list">
+                    <li><strong>数据指标设计</strong> - AUC、准确率、用户满意度</li>
+                    <li><strong>A/B 测试</strong> - AI 模型对比、线上效果验证</li>
+                    <li><strong>用户行为分析</strong> - AI 使用场景、失败案例</li>
+                    <li><strong>数据可视化</strong> - 模型性能监控、用户反馈仪表板</li>
+                    <li><strong>实验设计</strong> - 控制变量、样本量计算</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h2><span class="icon">⚖️</span>AI 伦理与安全</h2>
+                <ul class="skill-list">
+                    <li><strong>隐私保护</strong> - GDPR、用户数据脱敏</li>
+                    <li><strong>偏见识别</strong> - 数据偏见、模型公平性</li>
+                    <li><strong>安全性</strong> - 对抗攻击、提示注入防护</li>
+                    <li><strong>可解释性</strong> - AI 决策透明度、信任建立</li>
+                    <li><strong>合规性</strong> - AI 监管政策、行业标准</li>
+                </ul>
+            </div>
+
+            <div class="skill-card">
+                <h2><span class="icon">💼</span>业务理解能力</h2>
+                <ul class="skill-list">
+                    <li><strong>行业趋势</strong> - AI 发展方向、技术前沿</li>
+                    <li><strong>竞品分析</strong> - AI 产品对比、差异化定位</li>
+                    <li><strong>商业化能力</strong> - AI 产品定价、付费模式</li>
+                    <li><strong>ROI 评估</strong> - AI 项目投资回报率</li>
+                    <li><strong>跨部门协作</strong> - 与算法、工程、设计团队沟通</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="learning-path">
+            <h2>📈 学习路径建议</h2>
+            <div class="path-timeline">
+                <div class="timeline-item">
+                    <h3>第 1 个月：基础入门</h3>
+                    <p>学习 AI 基础概念、机器学习分类、常见 AI 应用场景。完成《深度学习入门》课程。</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>第 2 个月：产品实践</h3>
+                    <p>参与 AI 产品项目，学习需求分析和技术评估。实践使用 GPT、Claude 等 API。</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>第 3-4 个月：深度提升</h3>
+                    <p>深入学习特定领域（NLP/CV），掌握数据分析和 A/B 测试。关注 AI 伦理和安全。</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>第 5-6 个月：综合应用</h2>
+                    <p>独立负责 AI 产品模块，优化模型性能和用户体验。建立完整的 AI 产品思维。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="resources">
+            <h2>🎓 推荐学习资源</h2>
+            <div class="resource-list">
+                <div class="resource-item">
+                    <h4>📚 在线课程</h4>
+                    <p>Coursera - Machine Learning、fast.ai、吴恩达深度学习课程</p>
+                </div>
+                <div class="resource-item">
+                    <h4>📖 经典书籍</h4>
+                    <p>《深度学习》、《AI 产品经理实战指南》、《Python 机器学习》</p>
+                </div>
+                <div class="resource-item">
+                    <h4>🛠️ 实践平台</h4>
+                    <p>Kaggle、Hugging Face、OpenAI Playground、Google Colab</p>
+                </div>
+                <div class="resource-item">
+                    <h4>📰 行业资讯</h4>
+                    <p>AI 研习社、机器之心、OpenAI Blog、Google AI Blog</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 持续学习 | 实践为王 | 拥抱变化</p>
+            <p>© 2025 AI 产品经理学习指南 | 生成于 GitHub Codespaces</p>
+        </div>
+    </div>
+</body>
+</html>
